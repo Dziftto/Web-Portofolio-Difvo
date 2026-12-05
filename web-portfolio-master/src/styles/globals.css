@@ -1,0 +1,684 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@custom-variant supports-timeline-scroll {
+  @supports (animation-timeline: scroll()) {
+    @slot;
+  }
+}
+
+/* Warm parchment / leather palette: remaps every neutral scale so existing
+   utilities (zinc, slate, gray, neutral, white) pick up brown undertones. */
+@theme {
+  --color-white: #fbf6ea;
+
+  --color-zinc-50: #faf5ea;
+  --color-zinc-100: #f3ead8;
+  --color-zinc-200: #e6d8bf;
+  --color-zinc-300: #d3c0a1;
+  --color-zinc-400: #b09b80;
+  --color-zinc-500: #8a7560;
+  --color-zinc-600: #6b5744;
+  --color-zinc-700: #4e3e30;
+  --color-zinc-800: #382b21;
+  --color-zinc-900: #261c14;
+  --color-zinc-950: #17110c;
+
+  --color-neutral-50: #faf5ea;
+  --color-neutral-100: #f3ead8;
+  --color-neutral-200: #e6d8bf;
+  --color-neutral-300: #d3c0a1;
+  --color-neutral-400: #b09b80;
+  --color-neutral-500: #8a7560;
+  --color-neutral-600: #6b5744;
+  --color-neutral-700: #4e3e30;
+  --color-neutral-800: #382b21;
+  --color-neutral-900: #261c14;
+  --color-neutral-950: #17110c;
+
+  --color-slate-50: #faf5ea;
+  --color-slate-100: #f3ead8;
+  --color-slate-200: #e6d8bf;
+  --color-slate-300: #d3c0a1;
+  --color-slate-400: #b09b80;
+  --color-slate-500: #8a7560;
+  --color-slate-600: #6b5744;
+  --color-slate-700: #4e3e30;
+  --color-slate-800: #382b21;
+  --color-slate-900: #261c14;
+  --color-slate-950: #17110c;
+
+  --color-gray-50: #faf5ea;
+  --color-gray-100: #f3ead8;
+  --color-gray-200: #e6d8bf;
+  --color-gray-300: #d3c0a1;
+  --color-gray-400: #b09b80;
+  --color-gray-500: #8a7560;
+  --color-gray-600: #6b5744;
+  --color-gray-700: #4e3e30;
+  --color-gray-800: #382b21;
+  --color-gray-900: #261c14;
+  --color-gray-950: #17110c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover-border: var(--popover-border);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-edge: var(--edge);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-link: var(--link);
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-number: var(--code-number);
+  --color-code-highlight: var(--code-highlight);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", Times,
+    serif;
+
+  --shadow-popover: var(--shadow-popover);
+
+  --animate-fade-in: fade-in var(--tw-duration, 200ms) ease-out;
+  --animate-fade-out: fade-out var(--tw-duration, 200ms) ease-out;
+
+  --animate-collapsible-fade-down:
+    collapsible-down var(--tw-duration, 200ms) ease-out,
+    fade-in var(--tw-duration, 200ms) ease-out;
+
+  --animate-collapsible-fade-up:
+    collapsible-up var(--tw-duration, 200ms) ease-out,
+    fade-out var(--tw-duration, 200ms) ease-out;
+
+  --animate-border-blink: border-blink 1.6s ease-in-out infinite;
+  --animate-theme-icon-spin: theme-icon-spin 500ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Keyframes rather than transitions: next-themes disables transitions while switching. */
+  @keyframes theme-icon-spin {
+    from {
+      opacity: 0;
+      transform: rotate(var(--theme-icon-from, -180deg)) scale(0.4);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes border-blink {
+    0%,
+    100% {
+      border-color: oklch(0.77 0.16 70);
+      box-shadow: 0 0 0 0 oklch(0.77 0.16 70 / 0.45);
+    }
+    50% {
+      border-color: oklch(0.77 0.16 70 / 0.25);
+      box-shadow: 0 0 12px 0 oklch(0.77 0.16 70 / 0.15);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Paper grain, applied to the element that actually paints the page background.
+   It cannot live on <body>: the layout wrappers set an opaque colour of their
+   own, so anything behind them — body background included — is never seen. */
+@utility grain {
+  background-image: var(--grain-texture);
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-blend-mode: var(--grain-blend);
+}
+
+@utility link {
+  @apply font-medium underline underline-offset-4;
+}
+
+@utility screen-line-before {
+  @apply relative before:absolute before:top-0 before:-left-[100vw] before:-z-1 before:h-px before:w-[200vw] before:bg-edge;
+}
+
+@utility screen-line-after {
+  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:-z-1 after:h-px after:w-[200vw] after:bg-edge;
+}
+
+@utility step {
+  counter-increment: step;
+  &::before {
+    @apply mr-2 inline-flex size-7 items-center justify-center rounded-full border border-muted-foreground/15 bg-muted text-center -indent-px text-sm font-medium text-muted-foreground ring-1 ring-edge ring-offset-1 ring-offset-background md:absolute md:-mt-0.5 md:-ml-11.5 md:size-8;
+    content: counter(step);
+  }
+}
+
+:root {
+  /* white */
+  --background: #f3ead8;
+
+  /* Fractal-noise paper grain, inlined as an SVG so it costs no image request.
+     Written by scripts/grain-texture.mjs — the escaping is the fiddly part, so
+     tune that script rather than this string. */
+  --grain-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'g'%20filterUnits%3D'userSpaceOnUse'%20x%3D'0'%20y%3D'0'%20width%3D'180'%20height%3D'180'%20color-interpolation-filters%3D'sRGB'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.65'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D'linear'%20slope%3D'0.236486'%20intercept%3D'0.811757'%2F%3E%3CfeFuncG%20type%3D'linear'%20slope%3D'0.236486'%20intercept%3D'0.811757'%2F%3E%3CfeFuncB%20type%3D'linear'%20slope%3D'0.236486'%20intercept%3D'0.811757'%2F%3E%3CfeFuncA%20type%3D'linear'%20slope%3D'0'%20intercept%3D'1'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'180'%20height%3D'180'%20filter%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E");
+
+  /* How the grain layer reaches the surface: `multiply` darkens a bright
+     background, `screen` lifts a dark one. See scripts/grain-texture.mjs. */
+  --grain-blend: multiply;
+
+  /* zinc-950 */
+  --foreground: #2b1d12;
+
+  /* zinc-950 */
+  --primary: oklch(0.141 0.005 285.823);
+
+  /* zinc-50 */
+  --primary-foreground: oklch(0.985 0 0);
+
+  /* zinc-100 */
+  --secondary: oklch(0.967 0.001 286.375);
+
+  /* zinc-950 */
+  --secondary-foreground: oklch(0.141 0.005 285.823);
+
+  /* zinc-100 */
+  --muted: oklch(0.967 0.001 286.375);
+
+  /* zinc-500 */
+  --muted-foreground: oklch(0.552 0.016 285.938);
+
+  /* white */
+  --card: oklch(1 0 0);
+
+  /* zinc-950 */
+  --card-foreground: oklch(0.141 0.005 285.823);
+
+  /* white */
+  --popover: oklch(1 0 0);
+
+  /* zinc-950 */
+  --popover-foreground: oklch(0.141 0.005 285.823);
+
+  --popover-border: color-mix(in oklab, var(--color-black) 15%, transparent);
+
+  /* zinc-100 */
+  --accent: oklch(0.967 0.001 286.375);
+
+  --accent2: color-mix(in oklab, var(--accent) 50%, transparent);
+
+  /* zinc-900 */
+  --accent-foreground: oklch(0.21 0.006 285.885);
+
+  /* zinc-200 */
+  --border: #dccdb2;
+
+  /* color-mix */
+  --edge: color-mix(in oklab, var(--border) 64%, var(--background));
+
+  /* zinc-200 */
+  --input: oklch(0.92 0.004 286.32);
+
+  /* zinc-400 */
+  --ring: oklch(0.705 0.015 286.067);
+
+  --info: oklch(0.67 0.17 244.98);
+
+  /* green-500 */
+  --success: oklch(0.723 0.219 149.579);
+
+  /* red-600 */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* blue-700 */
+  --link: oklch(0.488 0.243 264.376);
+
+  /* zinc-50 */
+  --code: oklch(0.985 0 0);
+
+  /* zinc-950 */
+  --code-foreground: oklch(0.141 0.005 285.823);
+
+  /* zinc-400 */
+  --code-number: oklch(0.705 0.015 286.067);
+
+  /* zinc-100 */
+  --code-highlight: oklch(0.967 0.001 286.375);
+
+  /* zinc-950 */
+  --selection: oklch(0.141 0.005 285.823);
+
+  /* zinc-50 */
+  --selection-foreground: oklch(0.985 0 0);
+
+  --shadow-popover: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.dark {
+  /* zinc-950 */
+  --background: #1b1612;
+
+  /* Tuned on its own rather than shared with the light theme, so the grain
+     strength can be judged against the surface it is actually drawn on. */
+  --grain-texture: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'g'%20filterUnits%3D'userSpaceOnUse'%20x%3D'0'%20y%3D'0'%20width%3D'180'%20height%3D'180'%20color-interpolation-filters%3D'sRGB'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.65'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D'linear'%20slope%3D'0.202703'%20intercept%3D'-0.041351'%2F%3E%3CfeFuncG%20type%3D'linear'%20slope%3D'0.202703'%20intercept%3D'-0.041351'%2F%3E%3CfeFuncB%20type%3D'linear'%20slope%3D'0.202703'%20intercept%3D'-0.041351'%2F%3E%3CfeFuncA%20type%3D'linear'%20slope%3D'0'%20intercept%3D'1'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'180'%20height%3D'180'%20filter%3D'url(%23g)'%2F%3E%3C%2Fsvg%3E");
+
+  --grain-blend: screen;
+
+  /* zinc-50 */
+  --foreground: #ecdcc4;
+
+  /* zinc-700 */
+  --primary: oklch(0.37 0.013 285.805);
+
+  /* zinc-50 */
+  --primary-foreground: oklch(0.985 0 0);
+
+  /* zinc-800 */
+  --secondary: oklch(0.274 0.006 286.033);
+
+  /* zinc-50 */
+  --secondary-foreground: oklch(0.985 0 0);
+
+  /* zinc-800 */
+  --muted: oklch(0.274 0.006 286.033);
+
+  /* zinc-400 */
+  --muted-foreground: oklch(0.705 0.015 286.067);
+
+  /* zinc-900 */
+  --card: oklch(0.21 0.006 285.885);
+
+  /* zinc-50 */
+  --card-foreground: oklch(0.985 0 0);
+
+  /* zinc-900 */
+  --popover: oklch(0.21 0.006 285.885);
+
+  /* zinc-50 */
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* zinc-700 */
+  --popover-border: oklch(0.37 0.013 285.805);
+
+  /* zinc-800 */
+  --accent: oklch(0.274 0.006 286.033);
+
+  --accent2: color-mix(in oklab, var(--accent) 20%, transparent);
+
+  /* zinc-50 */
+  --accent-foreground: oklch(0.985 0 0);
+
+  /* zinc-800 */
+  --border: #3a2e24;
+
+  /* --edge: color-mix(in oklab, var(--border) 64%, var(--background)); */
+
+  /* zinc-800 */
+  --input: oklch(0.274 0.006 286.033);
+
+  /* zinc-500 */
+  --ring: oklch(0.552 0.016 285.938);
+
+  /* green-500 */
+  --success: oklch(0.723 0.219 149.579);
+
+  /* red-700 */
+  --destructive: oklch(0.505 0.213 27.518);
+
+  /* blue-500 */
+  --link: oklch(0.623 0.214 259.815);
+
+  /* zinc-900 */
+  --code: oklch(0.21 0.006 285.885);
+
+  /* zinc-50 */
+  --code-foreground: oklch(0.985 0 0);
+
+  /* zinc-500 */
+  --code-number: oklch(0.552 0.016 285.938);
+
+  /* zinc-800 */
+  --code-highlight: oklch(0.274 0.006 286.033);
+
+  /* zinc-50 */
+  --selection: oklch(0.985 0 0);
+
+  /* zinc-950 */
+  --selection-foreground: oklch(0.141 0.005 285.823);
+
+  --shadow-popover: 0 0 24px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    @apply border-border outline-ring/50;
+  }
+
+  ::selection {
+    @apply bg-selection text-selection-foreground;
+  }
+
+  /* Temporarily disabled scroll-smooth (added/changed in Next.js 16) because it prevents the page from scrolling fully to the top during client-side navigation. Re-enable once the upstream behavior is fixed or when navigation/transition handling is adjusted. */
+  /* html {
+    @apply motion-safe:scroll-smooth;
+  } */
+
+  html {
+    overflow-x: clip;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", Times,
+      serif;
+  }
+
+  /* Universal scrollbar styling: standard neutral black/white */
+  * {
+    scrollbar-color: var(--border) transparent;
+  }
+
+  html.no-scrollbar,
+  body.no-scrollbar {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+
+  html.no-scrollbar::-webkit-scrollbar,
+  body.no-scrollbar::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", Times,
+      serif !important;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    overflow-x: visible;
+  }
+
+  /* Custom scrollbar styling scoped to root window and containers */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
+
+  [id] {
+    @apply scroll-mt-22;
+  }
+
+  /* Radial Blur Theme Transition (Inspired by hssn.me / View Transitions API) */
+  ::view-transition-new(root),
+  ::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 2;
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side, #000 58%, transparent 100%);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 0 0;
+    mask-size: 0 0;
+  }
+
+  @keyframes show-top-mask {
+    to {
+      --top-mask-height: var(--mask-height);
+    }
+  }
+
+  @keyframes hide-bottom-mask {
+    to {
+      --bottom-mask-height: 0px;
+    }
+  }
+
+  @keyframes show-left-mask {
+    to {
+      --left-mask-width: var(--mask-width);
+    }
+  }
+
+  @keyframes hide-right-mask {
+    to {
+      --right-mask-width: 0px;
+    }
+  }
+
+  @keyframes commit-glint {
+    0%,
+    100% {
+      filter: brightness(1) drop-shadow(0 0 0px transparent);
+      opacity: 0.95;
+    }
+    50% {
+      filter: brightness(1.5) drop-shadow(0 0 4px #39d353) drop-shadow(0 0 1px #ffffff);
+      opacity: 1;
+    }
+  }
+
+  .commit-sparkle {
+    animation: commit-glint 2.2s ease-in-out infinite;
+  }
+}
+
+@layer components {
+  [data-rehype-pretty-code-figure] {
+    @apply relative my-6 rounded-lg bg-code text-code-foreground;
+
+    pre {
+      @apply overflow-x-auto overscroll-x-none px-4 py-4 has-data-line-numbers:px-0;
+      /* @apply supports-timeline-scroll:scroll-fade-x supports-timeline-scroll:[--mask-offset-right:-1px] supports-timeline-scroll:[--mask-width:24px] supports-timeline-scroll:has-data-line-numbers:[--mask-offset-left:calc(var(--spacing)*16-4px)]; */
+    }
+
+    code {
+      @apply font-mono text-sm;
+    }
+  }
+
+  [data-line] {
+    @apply py-0.5;
+  }
+
+  [data-line] span {
+    @apply text-(--shiki-light) dark:text-(--shiki-dark);
+  }
+
+  [data-rehype-pretty-code-title] {
+    @apply flex items-center gap-3 border-b px-4 py-2.5 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:text-muted-foreground;
+  }
+
+  [data-line-numbers] {
+    counter-reset: line;
+  }
+
+  [data-line-numbers] > [data-line]::before {
+    counter-increment: line;
+    content: counter(line);
+    @apply sticky left-0 inline-block w-16 bg-code pr-6 text-right text-sm text-code-number;
+  }
+
+  [data-line-numbers] [data-highlighted-line][data-line]::before {
+    @apply bg-code-highlight;
+  }
+
+  [data-highlighted-line] {
+    @apply bg-code-highlight;
+  }
+}
+
+@property --top-mask-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --bottom-mask-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 80px;
+}
+
+@property --left-mask-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --right-mask-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 80px;
+}
+
+@utility scroll-fade-y {
+  --mask-height: 80px;
+  --scroll-buffer: 2rem;
+
+  /* Set up the mask layers */
+  mask-image:
+    linear-gradient(to top, transparent, var(--foreground) 90%),
+    linear-gradient(to bottom, transparent 0%, var(--foreground) 100%),
+    linear-gradient(var(--background), var(--background));
+
+  mask-size:
+    100% var(--top-mask-height),
+    100% var(--bottom-mask-height),
+    100% 100%;
+  mask-repeat: no-repeat, no-repeat, no-repeat;
+  mask-position:
+    0 0,
+    0 100%,
+    0 0;
+  /* Exclude the gradient areas from the solid mask */
+  mask-composite: exclude;
+
+  animation-name: show-top-mask, hide-bottom-mask;
+  animation-timeline: scroll(self), scroll(self);
+  animation-range:
+    0 var(--scroll-buffer),
+    calc(100% - var(--scroll-buffer)) 100%;
+  animation-fill-mode: both;
+}
+
+@utility scroll-fade-x {
+  --mask-width: 80px;
+  --mask-offset-left: 0px;
+  --mask-offset-right: 0px;
+  --scroll-buffer: 2rem;
+
+  mask-image:
+    linear-gradient(to left, transparent, var(--foreground) 90%),
+    linear-gradient(to right, transparent 0%, var(--foreground) 100%),
+    linear-gradient(var(--background), var(--background));
+
+  mask-size:
+    var(--left-mask-width) 100%,
+    var(--right-mask-width) 100%,
+    100% 100%;
+  mask-repeat: no-repeat, no-repeat, no-repeat;
+  mask-position:
+    var(--mask-offset-left) 0,
+    calc(100% - var(--mask-offset-right)) 0,
+    0 0;
+  mask-composite: exclude;
+
+  animation-name: show-left-mask, hide-right-mask;
+  animation-timeline: scroll(self inline), scroll(self inline);
+  animation-range:
+    0 var(--scroll-buffer),
+    calc(100% - var(--scroll-buffer)) 100%;
+  animation-fill-mode: both;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes emoji-fall {
+  from {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--emoji-drift, 0px), 112vh, 0)
+      rotate(var(--emoji-spin, 360deg));
+  }
+}
