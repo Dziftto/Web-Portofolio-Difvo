@@ -38,7 +38,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    category: "Developer Tools & Cloud",
+    category: "Dev Tools & Cloud",
     skills: [
       "Figma",
       "Git",
@@ -110,11 +110,10 @@ export function MinimalSkills({ hideHeader = false }: MinimalSkillsProps = {}) {
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
-              className={`shrink-0 cursor-pointer rounded-md px-1.5 py-0.5 text-[10.5px] font-medium transition-all duration-150 sm:px-2 sm:py-0.5 sm:text-[11px] ${
-                isActive
+              className={`shrink-0 cursor-pointer rounded-md px-1.5 py-0.5 text-[10.5px] font-medium transition-all duration-150 sm:px-2 sm:py-0.5 sm:text-[11px] ${isActive
                   ? "bg-[#b4532a] font-semibold text-white shadow-xs dark:bg-[#c0602f]"
                   : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/[0.06] dark:hover:text-neutral-200"
-              }`}
+                }`}
             >
               {category}
             </button>
