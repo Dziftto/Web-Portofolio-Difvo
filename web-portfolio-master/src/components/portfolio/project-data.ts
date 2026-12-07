@@ -13,7 +13,7 @@ export const FEATURED_PROFILE_PROJECTS: ProjectCardData[] = [
     category: "Laravel · Supabase S3 · Blade",
     status: "Sep – Nov 2026",
     statusType: "emerald",
-    link: "https://satujarak.vercel.app/",
+    link: "https://satujarak.web.id",
     description:
       "Digital village service portal for Desa Jarak featuring Supabase Storage (S3) integration, real-time submission data management, and responsive Laravel Blade interfaces.",
     skills: [
