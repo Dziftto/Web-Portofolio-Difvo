@@ -8,6 +8,36 @@ const FIGMA_ROAD_DAMAGE_URL =
  */
 export const FEATURED_PROFILE_PROJECTS: ProjectCardData[] = [
   {
+    id: "hotel-dinar-pms",
+    title: "Hotel Din.Ar — Web-Based Hotel Property Management System (PMS)",
+    category: "Full-Stack Web Development",
+    status: "Full-Stack PMS",
+    statusType: "emerald",
+    description:
+      "Sistem manajemen operasional hotel berbasis web (Property Management System) untuk mengelola alur Front Desk, reservasi, tagihan tamu (folio), kasir, master kamar, hingga laporan laba kas harian dan Night Audit. Dibangun dengan Next.js, TypeScript, Prisma ORM, dan PostgreSQL (Supabase), serta di-deploy di Vercel.",
+    skills: [
+      "Next.js (App Router)",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Supabase",
+      "Prisma ORM",
+      "Vercel",
+      "Vitest",
+      "ESLint",
+    ],
+    theme: "enterprise",
+    highlights: [
+      "Front Desk & Reservasi: Manajemen reservasi, check-in, dan check-out real-time dengan kalkulasi otomatis biaya menginap & denda late check-out berbasis WIB, serta cetak nota format Thermal (80mm & 58mm) dan A4.",
+      "Folio & Kasir: Pencatatan rincian tagihan tamu (room charge, F&B, laundry, dan biaya tambahan lainnya) serta pembayaran multi-metode (Tunai, Transfer, RedDoorz/OTA) dengan kalkulasi sisa tagihan otomatis.",
+      "Manajemen Data Tamu: Pencatatan buku tamu dan identitas (KTP) terenkripsi di sisi database, pencarian real-time (nama, telepon, KTP), dan mekanisme soft-delete untuk menjaga keutuhan histori reservasi, folio, dan laporan kas.",
+      "Master Kamar & Daftar Tarif: Pengelolaan tipe & unit kamar (CRUD), pemantauan status kesiapan kamar (Tersedia, Terisi, Out of Order), serta pengaturan tarif per tipe kamar.",
+      "Keuangan Harian & Night Audit: Dasbor Daily Flash & Laba Kas Harian (okupansi, uang masuk per metode pembayaran, kas kecil, arus kas MTD/YTD), pencatatan pengeluaran operasional, dan fitur Tutup Hari (Night Audit).",
+      "Keamanan & Kontrol Akses: Autentikasi berbasis sesi dengan proteksi CSRF dan Audit Log, Financial Key untuk laporan keuangan & master kamar, enkripsi data sensitif tamu, serta Row-Level Security (RLS) pada PostgreSQL.",
+    ],
+  },
+  {
     id: "satujarak",
     title: "SatuJarak",
     category: "Laravel · Supabase S3 · Blade",

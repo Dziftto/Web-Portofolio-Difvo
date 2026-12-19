@@ -16,6 +16,7 @@ export type ProfileSection =
   | "work"
   | "projects"
   | "skills"
+  | "achievements"
   | "contrib";
 
 interface TabContextValue {

@@ -2,6 +2,28 @@ import type { Project } from "../types/projects";
 
 export const PROJECTS: Project[] = [
   {
+    id: "hotel-dinar-pms",
+    title: "Hotel Din.Ar — Web-Based Hotel Property Management System (PMS)",
+    period: { start: "2026" },
+    link: "#",
+    category: "Full-Stack Web Development",
+    badge: "Next.js + Prisma + Supabase",
+    skills: [
+      "Next.js (App Router)",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Supabase",
+      "Prisma ORM",
+      "Vercel",
+      "Vitest",
+      "ESLint",
+    ],
+    description: `Sistem manajemen operasional hotel berbasis web (Property Management System) untuk mengelola alur Front Desk, reservasi, tagihan tamu (folio), kasir, master kamar, hingga laporan laba kas harian dan Night Audit. Dilengkapi enkripsi data KTP, Row-Level Security (RLS) PostgreSQL, Financial Key, cetak nota Thermal (80mm/58mm) & A4, serta pengujian Vitest.`,
+    isExpanded: true,
+  },
+  {
     id: "satujarak",
     title: "SatuJarak — Digital Village Service Portal",
     period: { start: "09.2026", end: "11.2026" },

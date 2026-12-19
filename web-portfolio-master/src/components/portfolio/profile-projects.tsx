@@ -23,6 +23,12 @@ interface TypographyProjectItem {
 
 const PROJECTS_LIST: TypographyProjectItem[] = [
   {
+    id: "hotel-dinar-pms",
+    title: "Hotel Din.Ar PMS",
+    oneLiner:
+      "Web-based Hotel Property Management System (Next.js, TypeScript, Prisma, PostgreSQL/Supabase) for Front Desk, folio, cashier, room master, and Night Audit.",
+  },
+  {
     id: "satujarak",
     title: "SatuJarak",
     link: "https://satujarak.vercel.app/",

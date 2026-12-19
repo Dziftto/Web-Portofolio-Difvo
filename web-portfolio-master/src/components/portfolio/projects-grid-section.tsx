@@ -36,6 +36,35 @@ function ProjectHeader({ project }: { project: ProjectDetail }) {
 
 const SHOWCASE_PROJECTS: ProjectDetail[] = [
   {
+    id: "hotel-dinar-pms",
+    title: "Hotel Din.Ar — Hotel PMS",
+    category: "Next.js · TypeScript · Prisma · Supabase",
+    badge: "Full-Stack PMS",
+    link: "#",
+    period: "Full-Stack Web Development",
+    skills: [
+      "Next.js (App Router)",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Supabase",
+      "Prisma ORM",
+      "Vercel",
+      "Vitest",
+      "ESLint",
+    ],
+    description: `Sistem manajemen operasional hotel berbasis web (Property Management System) untuk mengelola alur Front Desk, reservasi, tagihan tamu (folio), kasir, master kamar, hingga laporan laba kas harian dan Night Audit. Dibangun dengan Next.js, TypeScript, Prisma ORM, dan PostgreSQL (Supabase), serta di-deploy di Vercel.`,
+    highlights: [
+      "Front Desk & Reservasi: Check-in/check-out real-time, kalkulasi otomatis biaya menginap & denda late check-out berbasis WIB, serta cetak nota Thermal (80mm & 58mm) dan A4.",
+      "Folio & Kasir: Rincian tagihan tamu (room charge, F&B, laundry, biaya tambahan) dan pembayaran multi-metode (Tunai, Transfer, RedDoorz/OTA) dengan kalkulasi sisa tagihan otomatis.",
+      "Manajemen Data Tamu: Buku tamu & KTP terenkripsi di sisi database, pencarian real-time (nama, telepon, KTP), dan soft-delete untuk menjaga keutuhan histori.",
+      "Master Kamar & Daftar Tarif: CRUD tipe & unit kamar, status kesiapan kamar (Tersedia, Terisi, Out of Order), dan pengaturan tarif per tipe kamar.",
+      "Keuangan Harian & Night Audit: Dasbor Daily Flash & Laba Kas Harian (okupansi, uang masuk per metode, kas kecil, arus kas MTD/YTD), pengeluaran operasional, dan Tutup Hari (Night Audit).",
+      "Keamanan & Kontrol Akses: Autentikasi berbasis sesi dengan proteksi CSRF & Audit Log, Financial Key, enkripsi data sensitif tamu, serta Row-Level Security (RLS) pada PostgreSQL.",
+    ],
+  },
+  {
     id: "satujarak",
     title: "SatuJarak",
     category: "Laravel · Supabase S3 · Blade",
