@@ -7,11 +7,12 @@ export const USER: User = {
   username: "difvoerza",
   gender: "",
   pronouns: "",
-  bio: "Informatics Engineering student at Universitas Negeri Surabaya seeking internship opportunities in UI/UX Design and Front-End Development.",
+  bio: "Informatics Engineering student at Universitas Negeri Surabaya seeking internship opportunities in UI/UX Design, Front-End, and Full-Stack Development.",
   timeZone: "Asia/Jakarta",
   flipSentences: [
     "UI/UX Design",
     "Front-End Development",
+    "Full-Stack Development",
     "Informatics Engineering at UNESA",
     "Figma & Interactive Prototyping",
     "Laravel Blade, React & Next.js",
@@ -21,7 +22,7 @@ export const USER: User = {
   secondPhoneNumber: "",
   email: "ZGlmdm9lcnphQGdtYWlsLmNvbQ==", // difvoerza@gmail.com
   website: "https://github.com/difvoerza",
-  jobTitle: "UI/UX Design & Front-End Development",
+  jobTitle: "UI/UX Design & Full-Stack Development",
   jobs: [
     {
       title: "Informatics Engineering Student at",
@@ -48,6 +49,8 @@ export const USER: User = {
     "difvoerza",
     "ui/ux design",
     "front-end developer",
+    "full-stack developer",
+    "full stack developer",
     "informatics engineering unesa",
     "universitas negeri surabaya",
     "surabaya indonesia",

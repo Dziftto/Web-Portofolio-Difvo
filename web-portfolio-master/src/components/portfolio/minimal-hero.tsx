@@ -14,6 +14,7 @@ import React, { useEffect, useState } from "react";
 
 import { DifvoLogo } from "@/components/difvo-logo";
 import { useEmojiRain } from "@/components/portfolio/emoji-rain";
+import { MinimalAchievements } from "@/components/portfolio/minimal-achievements";
 import { MinimalExperience } from "@/components/portfolio/minimal-experience";
 import { MinimalSkills } from "@/components/portfolio/minimal-skills";
 import { MinimalThemeToggle } from "@/components/portfolio/minimal-theme-toggle";
@@ -40,12 +41,14 @@ const SIDEBAR_ITEMS: SidebarItem[] = [
   { id: "work", label: "work" },
   { id: "projects", label: "projects" },
   { id: "skills", label: "skills" },
+  { id: "achievements", label: "achieve" },
   { id: "contrib", label: "contrib" },
 ];
 
 const ROLES = [
   "a UI/UX Designer",
   "a Front-End Developer",
+  "a Full Stack Developer",
   "a Web Developer",
 ];
 
@@ -109,7 +112,7 @@ function AboutSection() {
           </a>
           ), currently seeking internship opportunities in{" "}
           <span className="font-medium text-slate-900 sm:whitespace-nowrap dark:text-white">
-            UI/UX Design and Front-End Development
+            UI/UX Design, Front-End &amp; Full-Stack Development
           </span>
           .
         </p>
@@ -422,7 +425,7 @@ export function MinimalHero({
                 key={item.id}
                 type="button"
                 onClick={() => setActiveSection(item.id)}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-1 text-[11px] whitespace-nowrap transition-all sm:text-xs ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-1.5 rounded-md px-2.5 py-1 text-[11px] whitespace-nowrap transition-all sm:text-xs ${
                   isActive
                     ? "bg-[#b4532a] font-semibold text-white shadow-xs dark:bg-[#c0602f]"
                     : "font-normal text-neutral-700 hover:bg-neutral-900/5 hover:text-neutral-950 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-zinc-100"
@@ -464,6 +467,12 @@ export function MinimalHero({
               </div>
             )}
 
+            {activeSection === "achievements" && (
+              <div>
+                <MinimalAchievements hideHeader={false} />
+              </div>
+            )}
+
             {activeSection === "contrib" && (
               <div>
                 <UnifiedActivityCalendar />
@@ -482,6 +491,9 @@ export function MinimalHero({
             </div>
             <div className="w-full">
               <MinimalSkills hideHeader={false} />
+            </div>
+            <div className="w-full">
+              <MinimalAchievements hideHeader={false} />
             </div>
             <div className="w-full">
               <UnifiedActivityCalendar />
