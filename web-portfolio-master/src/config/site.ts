@@ -3,7 +3,7 @@ import type { NavItem } from "@/types/nav";
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.APP_URL || "https://difvoerza.vercel.app",
+  url: process.env.APP_URL || "https://www.difvoerza.dev",
   ogImage: USER.ogImage,
   description: USER.bio,
   keywords: USER.keywords,
@@ -26,7 +26,7 @@ export const SOURCE_CODE_GITHUB_REPO = "difvoerza/web-portfolio";
 export const SOURCE_CODE_GITHUB_URL = "https://github.com/difvoerza";
 
 export const UTM_PARAMS = {
-  utm_source: "https://difvoerza.vercel.app",
+  utm_source: "https://www.difvoerza.dev",
   utm_medium: "portfolio_website",
   utm_campaign: "referral",
 };
