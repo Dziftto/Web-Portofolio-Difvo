@@ -20,6 +20,13 @@ function getWebSiteJsonLd(): WithContext<WebSite> {
     name: SITE_INFO.name,
     url: SITE_INFO.url,
     alternateName: [USER.username],
+    image: `${SITE_INFO.url}/images/brand/icon-512x512.png`,
+    publisher: {
+      "@type": "Person",
+      name: USER.displayName,
+      url: SITE_INFO.url,
+      image: `${SITE_INFO.url}/images/brand/icon-512x512.png`,
+    },
   };
 }
 
@@ -85,15 +92,37 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
+        url: "/favicon.ico",
+        sizes: "any",
+      },
+      {
+        url: "/images/brand/icon-48x48.png",
+        sizes: "48x48",
+        type: "image/png",
+      },
+      {
+        url: "/images/brand/icon-96x96.png",
+        sizes: "96x96",
+        type: "image/png",
+      },
+      {
+        url: "/images/brand/icon-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
         url: "/icon.svg",
         type: "image/svg+xml",
       },
     ],
-    apple: {
-      url: "/icon.svg",
-      type: "image/svg+xml",
-    },
-    shortcut: "/icon.svg",
+    apple: [
+      {
+        url: "/images/brand/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+    shortcut: "/favicon.ico",
   },
 };
 
