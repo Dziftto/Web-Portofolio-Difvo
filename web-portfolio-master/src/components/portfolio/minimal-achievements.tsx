@@ -2,6 +2,7 @@
 
 import dayjs from "dayjs";
 import { ArrowUpRight, Award, BadgeCheck, ChevronDown } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import React, { useMemo, useState } from "react";
 
 import { AWARDS } from "@/features/profile/data/awards";
@@ -21,7 +22,7 @@ interface UnifiedCredential {
   badge?: string;
   credentialId?: string;
   description?: string;
-  url?: string;
+  links?: { label: string; url: string }[];
 }
 
 function normalizeCertification(
@@ -37,9 +38,9 @@ function normalizeCertification(
     dateLabel: parsed.isValid() ? parsed.format("MMM YYYY") : cert.issueDate,
     sortDate: parsed.isValid() ? parsed.valueOf() : 0,
     credentialId: cert.credentialID || undefined,
-    url:
+    links:
       cert.credentialURL && cert.credentialURL !== "#"
-        ? cert.credentialURL
+        ? [{ label: "Verify credential", url: cert.credentialURL }]
         : undefined,
   };
 }
@@ -61,10 +62,12 @@ function normalizeAward(award: AwardType): UnifiedCredential {
     sortDate: parsed.isValid() ? parsed.valueOf() : 0,
     badge: award.prize,
     description: award.description,
-    url:
-      award.referenceLink && award.referenceLink !== "#"
-        ? award.referenceLink
-        : undefined,
+    links:
+      award.links && award.links.length > 0
+        ? award.links
+        : award.referenceLink && award.referenceLink !== "#"
+          ? [{ label: "View reference", url: award.referenceLink }]
+          : undefined,
   };
 }
 
@@ -135,7 +138,7 @@ export function MinimalAchievements({
                 setFilter(tab.id);
                 setOpenKey(null);
               }}
-              className={`shrink-0 cursor-pointer rounded-md px-1.5 py-0.5 text-[10.5px] font-medium transition-all duration-150 sm:px-2 sm:py-0.5 sm:text-[11px] ${
+              className={`shrink-0 cursor-pointer touch-manipulation rounded-md px-1.5 py-0.5 text-[10.5px] font-medium transition-colors duration-150 sm:px-2 sm:py-0.5 sm:text-[11px] ${
                 isActive
                   ? "bg-[#b4532a] font-semibold text-white shadow-xs dark:bg-[#c0602f]"
                   : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/[0.06] dark:hover:text-neutral-200"
@@ -165,7 +168,9 @@ export function MinimalAchievements({
           {items.map((item) => {
             const isOpen = openKey === item.id;
             const hasDetails = Boolean(
-              item.description || item.credentialId || item.url
+              item.description ||
+                item.credentialId ||
+                (item.links && item.links.length > 0)
             );
 
             return (
@@ -185,7 +190,7 @@ export function MinimalAchievements({
                 role={hasDetails ? "button" : undefined}
                 tabIndex={hasDetails ? 0 : undefined}
                 aria-expanded={hasDetails ? isOpen : undefined}
-                className={`group/item rounded-lg px-2.5 py-1.5 transition-colors duration-200 hover:bg-neutral-100/70 focus:outline-hidden sm:px-3 sm:py-2 dark:hover:bg-white/[0.06] ${
+                className={`group/item touch-manipulation rounded-lg px-2.5 py-1.5 transition-colors duration-150 focus:outline-hidden sm:px-3 sm:py-2 sm:hover:bg-neutral-100/70 sm:dark:hover:bg-white/[0.06] ${
                   hasDetails ? "cursor-pointer" : "cursor-default"
                 }`}
               >
@@ -226,42 +231,45 @@ export function MinimalAchievements({
                 </div>
 
                 {hasDetails && (
-                  <div
-                    className={`grid transition-all duration-300 ease-in-out ${
-                      isOpen
-                        ? "mt-2 grid-rows-[1fr] opacity-100"
-                        : "mt-0 grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden pl-5.5">
-                      {item.description && (
-                        <p className="text-[11px] leading-relaxed font-light text-neutral-600 sm:text-xs dark:text-[#efe3cf]/90">
-                          {item.description}
-                        </p>
-                      )}
-                      {item.credentialId && (
-                        <p className="mt-1 font-mono text-[10px] text-neutral-500 dark:text-[#a39482]">
-                          Credential ID: {item.credentialId}
-                        </p>
-                      )}
-                      {item.url && (
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#8c4e28] underline decoration-dashed underline-offset-3 hover:decoration-solid dark:text-[#efe3cf]"
-                        >
-                          <span>
-                            {item.kind === "certificate"
-                              ? "Verify credential"
-                              : "View reference"}
-                          </span>
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -2 }}
+                        transition={{ duration: 0.16, ease: "easeOut" }}
+                        className="mt-2 pl-5.5"
+                      >
+                        {item.description && (
+                          <p className="text-[11px] leading-relaxed font-light text-neutral-600 sm:text-xs dark:text-[#efe3cf]/90">
+                            {item.description}
+                          </p>
+                        )}
+                        {item.credentialId && (
+                          <p className="mt-1 font-mono text-[10px] text-neutral-500 dark:text-[#a39482]">
+                            Credential ID: {item.credentialId}
+                          </p>
+                        )}
+                        {item.links && item.links.length > 0 && (
+                          <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                            {item.links.map((link) => (
+                              <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#8c4e28] underline decoration-dashed underline-offset-3 hover:decoration-solid dark:text-[#efe3cf]"
+                              >
+                                <span>{link.label}</span>
+                                <ArrowUpRight className="h-3 w-3" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 )}
               </div>
             );

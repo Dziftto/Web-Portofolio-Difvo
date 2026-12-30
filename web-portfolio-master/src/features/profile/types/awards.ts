@@ -15,4 +15,6 @@ export type Award = {
   description?: string;
   /** Optional URL to certificate, announcement, or reference material. */
   referenceLink?: string;
+  /** Optional multiple reference/credential links (e.g., certificate + abstract). */
+  links?: { label: string; url: string }[];
 };

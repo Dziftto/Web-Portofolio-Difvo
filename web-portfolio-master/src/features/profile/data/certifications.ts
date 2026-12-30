@@ -26,6 +26,14 @@ export const CERTIFICATIONS: Certification[] = [
       "/certified%20and%20achievement/AWS%20Cloud%20Practicioner%20Certified.pdf",
   },
   {
+    title: "Belajar Dasar Data Science",
+    issuer: "Dicoding Indonesia",
+    issuerIconName: "dicoding",
+    issueDate: "2026-07-15",
+    credentialID: "ERZR7LVNMZYV",
+    credentialURL: "https://www.dicoding.com/certificates/ERZR7LVNMZYV",
+  },
+  {
     title: "Productivity with AI Bootcamp — Badan Ekraf Digital Talent 2026",
     issuer:
       "Kementerian Ekonomi Kreatif / Badan Ekonomi Kreatif RI & Dicoding",
